@@ -1,12 +1,15 @@
-import { dbCollection, dbConnect } from '@/lib/db_connect';
-import { ObjectId } from 'mongodb';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default async function ServiceDetailsPage({ params }) {
-   const param = await params;
-   const collection = await dbConnect(dbCollection.SERVICES_COLLECTION);
-   const data = await collection.findOne({ _id: new ObjectId(param.id) });
-   // console.log(data);
+   const p = await params;
+   const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/api/service/${p.id}`
+   );
+   const data = await res.json();
+
+   // console.log('service data', data);
+
    return (
       <div className="">
          {/* Details banner */}
@@ -36,15 +39,20 @@ export default async function ServiceDetailsPage({ params }) {
                   />
                </div>
                <div className="col-span-3">
-                  <button className="btn btn-block bg-orange-500">
+                  <Link
+                     href={`/Checkout/${p.id}`}
+                     className="btn btn-block bg-orange-500"
+                  >
                      Checkout
-                  </button>
-                  <h2 className='text-2xl text-black font-bold text-center mt-3.5'>Price: ${data.price}</h2>
+                  </Link>
+                  <h2 className="text-2xl text-black font-bold text-center mt-3.5">
+                     Price: ${data.price}
+                  </h2>
                </div>
             </div>
          </section>
          Service Page
-         {JSON.stringify(data)}
+         {/* {JSON.stringify(data)} */}
       </div>
    );
 }

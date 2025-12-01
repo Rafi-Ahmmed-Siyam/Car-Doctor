@@ -24,6 +24,9 @@ export default function Navbar() {
          <li>
             <Link href={'/'}>Contact</Link>
          </li>
+         <li>
+            <Link href={'/MyBookings'}>My Bookings</Link>
+         </li>
       </>
    );
    return (

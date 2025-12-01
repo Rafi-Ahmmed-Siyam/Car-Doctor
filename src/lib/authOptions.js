@@ -62,11 +62,11 @@ export const authOptions = {
    },
    callbacks: {
       async signIn({ user, account, profile, email, credentials }) {
-         console.log('user', user);
-         console.log('account', account);
-         console.log('profile', profile);
-         console.log('email', email);
-         console.log('credentials', credentials);
+         // console.log('user', user);
+         // console.log('account', account);
+         // console.log('profile', profile);
+         // console.log('email', email);
+         // console.log('credentials', credentials);
          if (account) {
             const { name, email, image } = user;
             const { provider, providerAccountId } = account;

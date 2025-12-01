@@ -3,6 +3,7 @@ import { MongoClient, ServerApiVersion } from 'mongodb';
 export const dbCollection = {
    SERVICES_COLLECTION: 'services',
    USER_COLLECTION: 'users',
+   BOOKING_COLLECTION: 'bookings',
 };
 
 export const dbConnect = async (collectionName) => {
